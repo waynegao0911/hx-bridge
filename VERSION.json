@@ -6,19 +6,20 @@
   "version": "1.6.0",
   "minVersion": "1.5.0",
   "force": false,
-  "publishedAt": "2026-12-02T16:50:23+08:00",
+  "publishedAt": "2026-12-02T16:59:42+08:00",
   "notes": [
     "新增：SP 实时桥（Substance 3D Painter 12.1 <-> 3ds Max 2026），独立面板、独立开关",
     "新增：Max 导出器面板“SP 实时桥”入口和工具栏“SP实时”按钮",
     "新增：Max / SP / Unity 三个双击安装 bat，三段功能保持独立",
-    "变更：Max 导出器 v1.6；SP 插件 v4.11；Max 接收器 v4.8",
+    "变更：Max 导出器 v1.6；SP 插件 v4.11；Max 接收器 v4.9",
+    "修复：点“SP实时”报 dotNet 事件异常，接收器 v4.9 先停旧 Timer 再重载",
     "修复：自动推送卡顿、AO 黑块/被清、Emission 不识别、通道名不识别",
     "保持不变：Unity 端仍为 v1.5，Max->Unity 导出流程与材质逻辑未改"
   ],
   "package": {
     "file": "HX_Bridge_1.6.0.zip",
-    "size": 59628,
-    "sha256": "52fff989ea26fb789859ccb1bf77a74b3208911966efc8450e406cc514084af6",
+    "size": 59938,
+    "sha256": "8e5725d77a35a3648c37bba595d9b4c3dddf121e0db9953a4b43af62c8abf459",
     "url": "https://github.com/waynegao0911/hx-bridge/releases/download/v1.6.0/HX_Bridge_1.6.0.zip"
   },
   "installers": {

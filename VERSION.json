@@ -16,7 +16,7 @@
     "file": "HX_Bridge_1.5.0.zip",
     "size": 38767,
     "sha256": "aa4aeff2ada6e04a35de0990c6962477c3218bda52d6df5df98eea72fbe59682",
-    "url": ""
+    "url": "https://github.com/waynegao0911/hx-bridge/releases/download/v1.5.0/HX_Bridge_1.5.0.zip"
   },
   "installers": {
     "max": "HX_Bridge_1.5.0\\①安装-Max端.bat",

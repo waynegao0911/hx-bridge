@@ -3,24 +3,28 @@
   "product": "HX Bridge",
   "productId": "com.hx.maxbridge",
   "channel": "stable",
-  "version": "1.5.0",
-  "minVersion": "1.4.0",
+  "version": "1.6.0",
+  "minVersion": "1.5.0",
   "force": false,
-  "publishedAt": "2026-12-02T11:17:48+08:00",
+  "publishedAt": "2026-12-02T16:50:23+08:00",
   "notes": [
-    "Max 与 Unity 脚本沿用 v1.5",
-    "新增版本清单与 SHA256 校验",
-    "供客户端自动更新调用"
+    "新增：SP 实时桥（Substance 3D Painter 12.1 <-> 3ds Max 2026），独立面板、独立开关",
+    "新增：Max 导出器面板“SP 实时桥”入口和工具栏“SP实时”按钮",
+    "新增：Max / SP / Unity 三个双击安装 bat，三段功能保持独立",
+    "变更：Max 导出器 v1.6；SP 插件 v4.11；Max 接收器 v4.8",
+    "修复：自动推送卡顿、AO 黑块/被清、Emission 不识别、通道名不识别",
+    "保持不变：Unity 端仍为 v1.5，Max->Unity 导出流程与材质逻辑未改"
   ],
   "package": {
-    "file": "HX_Bridge_1.5.0.zip",
-    "size": 38767,
-    "sha256": "aa4aeff2ada6e04a35de0990c6962477c3218bda52d6df5df98eea72fbe59682",
-    "url": "https://github.com/waynegao0911/hx-bridge/releases/download/v1.5.0/HX_Bridge_1.5.0.zip"
+    "file": "HX_Bridge_1.6.0.zip",
+    "size": 59628,
+    "sha256": "52fff989ea26fb789859ccb1bf77a74b3208911966efc8450e406cc514084af6",
+    "url": "https://github.com/waynegao0911/hx-bridge/releases/download/v1.6.0/HX_Bridge_1.6.0.zip"
   },
   "installers": {
-    "max": "HX_Bridge_1.5.0\\①安装-Max端.bat",
-    "unity": "HX_Bridge_1.5.0\\②安装-Unity端.bat"
+    "max": "HX_Bridge_1.6.0\\①安装-Max端.bat",
+    "sp": "HX_Bridge_1.6.0\\②安装-SP端.bat",
+    "unity": "HX_Bridge_1.6.0\\③安装-Unity端.bat"
   },
   "signature": "",
   "signatureAlgorithm": "RSA-SHA256"

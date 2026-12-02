@@ -1,0 +1,27 @@
+{
+  "schema": "hx-update/1",
+  "product": "HX Bridge",
+  "productId": "com.hx.maxbridge",
+  "channel": "stable",
+  "version": "1.5.0",
+  "minVersion": "1.4.0",
+  "force": false,
+  "publishedAt": "2026-12-02T11:17:48+08:00",
+  "notes": [
+    "Max 与 Unity 脚本沿用 v1.5",
+    "新增版本清单与 SHA256 校验",
+    "供客户端自动更新调用"
+  ],
+  "package": {
+    "file": "HX_Bridge_1.5.0.zip",
+    "size": 38767,
+    "sha256": "aa4aeff2ada6e04a35de0990c6962477c3218bda52d6df5df98eea72fbe59682",
+    "url": ""
+  },
+  "installers": {
+    "max": "HX_Bridge_1.5.0\\①安装-Max端.bat",
+    "unity": "HX_Bridge_1.5.0\\②安装-Unity端.bat"
+  },
+  "signature": "",
+  "signatureAlgorithm": "RSA-SHA256"
+}

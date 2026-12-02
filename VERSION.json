@@ -6,7 +6,7 @@
   "version": "1.6.0",
   "minVersion": "1.5.0",
   "force": false,
-  "publishedAt": "2026-12-02T16:59:42+08:00",
+  "publishedAt": "2026-12-02T17:01:17+08:00",
   "notes": [
     "新增：SP 实时桥（Substance 3D Painter 12.1 <-> 3ds Max 2026），独立面板、独立开关",
     "新增：Max 导出器面板“SP 实时桥”入口和工具栏“SP实时”按钮",
@@ -18,8 +18,8 @@
   ],
   "package": {
     "file": "HX_Bridge_1.6.0.zip",
-    "size": 59938,
-    "sha256": "8e5725d77a35a3648c37bba595d9b4c3dddf121e0db9953a4b43af62c8abf459",
+    "size": 59885,
+    "sha256": "0c72de8a304cc8e10c4a39925c1c5c8577da956c7ca654ef8d4069f508685ca6",
     "url": "https://github.com/waynegao0911/hx-bridge/releases/download/v1.6.0/HX_Bridge_1.6.0.zip"
   },
   "installers": {

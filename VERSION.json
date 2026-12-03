@@ -3,28 +3,31 @@
   "product": "HX Bridge",
   "productId": "com.hx.maxbridge",
   "channel": "stable",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "minVersion": "1.6.0",
   "force": false,
-  "publishedAt": "2026-12-03T14:30:28+08:00",
+  "publishedAt": "2026-12-03T16:30:39+08:00",
   "notes": [
     "Max 接收器 v4.14.5：复用已有 BitmapTex，修复同步后贴图节点重复",
     "SP v4.14.5：每次手动同步前清空 done.txt，修复跨模型重复接线",
     "SP v4.14.5：done.txt 写入重试，修复多材质 Permission denied",
     "SP v4.14.5：批量“逐个确认”，画完当前再载入下一个",
     "Unity 改为 UPM 本地包：一键安装只放到 D 盘，新工程首次用 Package Manager 添加",
-    "Unity 修复旧包根与嵌套包重复编译导致的 HXBridge 类型重复定义"
+    "Unity 修复旧包根与嵌套包重复编译导致的 HXBridge 类型重复定义",
+    "修复 Max 按钮解析 v4.14.5 失败、文件存在却报“没找到 HX_Live_Receiver_v*.ms”",
+    "安装器读取 3dsMax.ini 自定义脚本路径，并自动补装 userscripts",
+    "新增 HX_立即生效.ms：安装覆盖后不重启 Max，运行一次即可替换当前按钮"
   ],
   "package": {
-    "file": "HX_Bridge_1.7.zip",
-    "size": 53852,
-    "sha256": "938591f6fba8b60619900d2a5bf9d389912fc71b538abc297e74e681898b2831",
-    "url": "https://github.com/waynegao0911/hx-bridge/releases/download/v1.7.0/HX_Bridge_1.7.zip"
+    "file": "HX_Bridge_1.7.1.zip",
+    "size": 56213,
+    "sha256": "cd268f504378b5077dc98b56617d939e9063ce5400cdb462ed09a855b3ac649a",
+    "url": "https://github.com/waynegao0911/hx-bridge/releases/download/v1.7.1/HX_Bridge_1.7.1.zip"
   },
   "installers": {
-    "max": "HX_Bridge_1.7\\①安装-Max端.bat",
-    "sp": "HX_Bridge_1.7\\②安装-SP端.bat",
-    "unity": "HX_Bridge_1.7\\⓪一键安装_v1.7.bat"
+    "max": "HX_Bridge_1.7.1\\①安装-Max端.bat",
+    "sp": "HX_Bridge_1.7.1\\②安装-SP端.bat",
+    "unity": "HX_Bridge_1.7.1\\⓪一键安装_v1.7.1.bat"
   },
   "signature": "",
   "signatureAlgorithm": "RSA-SHA256"

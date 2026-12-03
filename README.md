@@ -1,5 +1,7 @@
 # HX Bridge
 
+当前发布：**v1.7.0**（Max 接收器 v4.14.5 / SP v4.14.5 / Max Unity 导出器 v1.7 / Unity 包 v1.5）
+
 把 3ds Max 里调好的 PBR 材质，一键搬到 Unity，模型拖进场景就是对的颜色、金属度、粗糙度、法线和自发光。
 
 不用在 Unity 里手工连图，也不用记哪个槽对应哪张图。
@@ -11,7 +13,7 @@
 - **Max 端**：在 3ds Max 的物理材质上按槽位挂好贴图，点一下导出，生成 FBX、贴图目录和一份材质清单。
 - **Unity 端**：监听工程里的固定目录，读到清单就自动建材质，并把材质绑进 FBX 的材质槽。
 - **SP 实时端**：Substance 3D Painter 里画一笔，3ds Max 里近实时更新 BaseColor；全通道导出时再补齐粗糙度、金属度、法线、AO、不透明和发射。
-- **安装包**：三个 bat，双击即装，旧版本自动备份；三段可以分开装，互不依赖。
+- **安装包**：一个一键安装 bat 加三个单端 bat，双击即装；旧版直接覆盖，不保留备份目录。
 
 ## 支持版本
 
@@ -26,31 +28,40 @@
 
 ## 下载与安装
 
-到右侧 Releases 下载最新版的 `HX_Bridge_x.x.x.zip`，解压到任意位置，注意要完整解压，别在压缩包里直接双击。
+到右侧 Releases 下载最新版的 `HX_Bridge_1.7.zip`，完整解压，别在压缩包里直接双击。
 
-**第一步，装 Max 端**
+**第一步，一键装 Max + SP + Unity 包**
 
-双击 `①安装-Max端.bat`。它会自动找到本机所有 3ds Max 的脚本目录，把旧版导出器和接收器移进备份目录，再写入 v1.6 导出器、v4.9 接收器和两个 startup 按钮。装完关掉 Max 重开。
+双击 `⓪一键安装_v1.7.bat`。它会：
 
-打开 Max 后，如果工具栏上没有「导出Unity」和「SP实时」按钮，在菜单「自定义 → 自定义用户界面 → 工具栏」里，把「HX 工具」类别下的两个按钮各拖出来一次即可，以后升级不用再拖。
+- 自动找到本机所有 3ds Max 脚本目录，删除旧接收器/旧导出器，写入 v4.14.5 接收器、v1.7 导出器和两个 startup 按钮；
+- 自动找到 Substance 3D Painter 用户目录，删除旧 `hx_live` 和旧 HX 预设，写入 v4.14.5 插件和两个导出预设；
+- 在 D 盘准备好 Unity 本地包：
+  `D:\HXBridge\UnityPackage\com.hx.maxbridge`
+  里面放 `package.json` 和 `Editor\HXMaxBridge.cs`。
 
-**第二步，装 SP 端**
+一键安装不会改任何 Unity 工程，也不会弹 Unity 工程路径。
 
-先完全退出 Substance 3D Painter，再双击 `②安装-SP端.bat`。它会备份旧插件，安装 `hx_live` v4.11 与两个 HX MaxBridge 导出预设，并建立 `D:\HXLive` 交换目录。
+**第二步，Unity 新工程首次安装**
 
-重启 SP，顶部菜单 Python → hx_live，勾选后出现 HX Live 面板。预设行选 `HX MaxBridge (5 Maps)_copy`（7 个输出）。
+每个新工程只做一次：
 
-**第三步，装 Unity 端**
+1. 打开 Unity，菜单 `Window` → `Package Manager`
+2. 左上角 `+` → `Add package from disk...`
+3. 选文件 `D:\HXBridge\UnityPackage\com.hx.maxbridge\package.json`（选文件，不是文件夹）
+4. 等编译完成，菜单栏出现 `HX Bridge`
 
-双击 `③安装-Unity端.bat`，按提示把 Unity 工程文件夹拖进窗口。拖的是**含 Assets 的那一层**，例如 `E:\unity\你的工程`，不是 Assets 本身。
+`③安装-Unity端.bat` 是旧方式，会自动改工程 manifest，新流程不要用。
 
-脚本会先备份工程里所有旧的桥接脚本，再从 Assets 里移走，最后写入新版到 `Assets\Editor`。回到 Unity 等它重编译完成。
+**第三步，重启并验证**
 
-**第四步，验证**
+完全退出并重开 Max、SP。Max 工具栏如果没有「导出Unity」和「SP实时」，在「自定义 → 自定义用户界面 → 工具栏」的「HX 工具」类别里拖一次即可。
 
 Max 里导出一个带材质的模型，Unity 里看自动生成的材质：基础色、金属度、粗糙度、法线、自发光五个槽都应该有图。
 
 SP 里打开工程，勾选「画笔实时同步」，在 BaseColor 上画一笔；Max 的 SP 实时面板应显示推送序号、张数和耗时。
+
+以后更新：重新双击 `⓪一键安装_v1.7.bat` 覆盖 D 盘包，老工程重新打开 Unity 自动生效，不需要再进 Package Manager。
 
 ## 它会做什么
 
@@ -107,16 +118,19 @@ SP 实时端：
 
 ## 卸载与回退
 
-Max 端：备份在 `scripts\_HX_Backup`，把旧脚本拷回脚本目录，并把新脚本移走。
+v1.7 的安装器是“新版直接覆盖、旧版直接删除”，不保留 `_HX_Backup`。
 
-Unity 端：备份在工程根目录的 `_HX_Backup`，把旧脚本拖回 `Assets\Editor`，删掉新脚本。
+- Max / SP：重新运行旧版安装包，覆盖回旧脚本即可。
+- Unity：在 Package Manager 里选中 `HX Max Bridge` → `Remove`，再 `Add package from disk` 选旧版 `package.json`；工程里不要留 `Assets\Editor\HXMaxBridge.cs` 副本。
 
 ## 已知限制
 
+- Unity 没有全局编辑器插件目录；每个新工程第一次要用 Package Manager 添加一次本地包，之后更新共享包自动生效
+- AO 不是自动生成的：SP 工程里要有 Ambient Occlusion 通道并烘焙，导出预设才可能生成 AO 文件
 - 独立的不透明贴图不会自动挂接。Unity 用主贴图的 Alpha 控制透明，建议在 Substance 3D Painter 导出时把不透明合进 BaseColor 的 Alpha
 - 不支持置换
 - FBX 本身不携带遮蔽通道，AO 靠清单与独立贴图还原
-- 一个工程里任何时刻只能有一份桥脚本：`Assets\Editor` 一份，或者 UPM 包一份，不能同时存在
+- 一个工程里任何时刻只能有一份桥脚本：UPM 包一份，`Assets\Editor` 不能再留副本
 
 ## 反馈
 

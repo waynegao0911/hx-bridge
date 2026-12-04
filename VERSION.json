@@ -3,31 +3,31 @@
   "product": "HX Bridge",
   "productId": "com.hx.maxbridge",
   "channel": "stable",
-  "version": "1.7.1",
-  "minVersion": "1.6.0",
+  "version": "1.8.6",
+  "minVersion": "1.7.1",
   "force": false,
-  "publishedAt": "2026-12-03T16:30:39+08:00",
+  "publishedAt": "2026-12-04T09:06:55+08:00",
   "notes": [
-    "Max 接收器 v4.14.5：复用已有 BitmapTex，修复同步后贴图节点重复",
-    "SP v4.14.5：每次手动同步前清空 done.txt，修复跨模型重复接线",
-    "SP v4.14.5：done.txt 写入重试，修复多材质 Permission denied",
-    "SP v4.14.5：批量“逐个确认”，画完当前再载入下一个",
-    "Unity 改为 UPM 本地包：一键安装只放到 D 盘，新工程首次用 Package Manager 添加",
-    "Unity 修复旧包根与嵌套包重复编译导致的 HXBridge 类型重复定义",
-    "修复 Max 按钮解析 v4.14.5 失败、文件存在却报“没找到 HX_Live_Receiver_v*.ms”",
-    "安装器读取 3dsMax.ini 自定义脚本路径，并自动补装 userscripts",
-    "新增 HX_立即生效.ms：安装覆盖后不重启 Max，运行一次即可替换当前按钮"
+    "Max 侧栏改为常驻窄轨：HX 居中，U3D / SP 对齐，不用时只留窄条",
+    "二级面板改为列表行点击展开：U3D 三组、SP 三组，默认只显示标题",
+    "勾选项改为 [X] / [ ] + 文字，整行可点，状态和文字都保留",
+    "修复点 U3D / SP 报“调用需要函数或类，得到的是 undefined”：侧栏顶部统一声明后端全局符号",
+    "修复面板先在屏幕中心闪一下：按窄轨位置直接创建",
+    "修复勾选文字消失、HX 未居中、U3D/SP 未对齐",
+    "去掉 Unity 面板里的旧“SP 实时桥”入口",
+    "安装器清理旧 HX_Sidebar*.ms，支持 3dsMax.ini 自定义目录，附 1.8.1 回退备份",
+    "Unity 包版本同步 1.8.6，脚本逻辑未改；Max 接收器/SP 插件仍为 v4.14.5"
   ],
   "package": {
-    "file": "HX_Bridge_1.7.1.zip",
-    "size": 56213,
-    "sha256": "cd268f504378b5077dc98b56617d939e9063ce5400cdb462ed09a855b3ac649a",
-    "url": "https://github.com/waynegao0911/hx-bridge/releases/download/v1.7.1/HX_Bridge_1.7.1.zip"
+    "file": "HX_Bridge_1.8.6.zip",
+    "size": 71069,
+    "sha256": "8b91d651c59cef66d0800d56477e8237105f621b5a0b6b816013e48e2168d7c3",
+    "url": "https://github.com/waynegao0911/hx-bridge/raw/main/HX_Bridge_1.8.6.zip"
   },
   "installers": {
-    "max": "HX_Bridge_1.7.1\\①安装-Max端.bat",
-    "sp": "HX_Bridge_1.7.1\\②安装-SP端.bat",
-    "unity": "HX_Bridge_1.7.1\\⓪一键安装_v1.7.1.bat"
+    "max": "HX_Bridge_1.8.6_安装包\\①仅安装-Max端_v1.8.6.bat",
+    "sp": "HX_Bridge_1.8.6_安装包\\②仅安装-SP端_v1.8.6.bat",
+    "unity": "HX_Bridge_1.8.6_安装包\\③安装到指定-Unity工程_v1.8.6.bat"
   },
   "signature": "",
   "signatureAlgorithm": "RSA-SHA256"

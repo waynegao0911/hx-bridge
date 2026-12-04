@@ -2,6 +2,7 @@
 
 | 版本 | 类型 | 内容 |
 |---|---|---|
+| v1.9.1 | 分发包 | 紧急修正：重启 Max 报“类型错误：调用需要函数或类，得到的是 undefined”，文件 `HX_Sidebar.ms` 第 182 行。根因是 `HXSidebar_ClosePanel` 在第 182 行调用 `HXSidebar_SetAccel`，但该函数在第 236 行才定义，且顶部没有提前声明 global；1.9.1 在顶部增加 `global HXSidebar_SetAccel`，函数定义和所有调用统一为 `HXSidebar_SetAccel`。其余内容与 1.9 相同 |
 | v1.9 | 分发包 | 汇总 1.8.6.1～1.8.6.5：Max 文件名称输入框可正常退格 / Delete（聚焦时暂停 Max 键盘加速器）；目标管线改为“内置管线 / URP 管线”双按钮；修复 `fn hxSidebar_SetAccel off` 使用保留字导致的启动语法错误（改为 `accelOff`）；U3D / SP 二级面板默认展开；文件名称即时保存；SP 面板改为默认收起、右侧 Docks 图标 / 浮窗、窗口菜单开关；安装器清理旧侧栏。Max 接收器 v4.14.5、Unity 导出器 v1.8 逻辑未改；SP v4.14.7；Unity package.json 版本 1.9 |
 | v1.8.6 | 分发包 | Max 侧栏重做为常驻窄轨：HX 居中，U3D / SP 对齐；一级按钮点开后右侧展开二级面板，二级面板改成 RDF3 风格“列表行 + 点击展开”，U3D / SP 各三组；勾选项改为 `[X] / [ ] + 文字` 整行可点；修复点 U3D / SP 报“调用需要函数或类，得到 undefined”、面板先闪到屏幕中心、勾选文字消失、HX 未居中；新增侧栏自带配置读写与回退备份；安装器支持 Max 自定义目录并清理旧 `HX_Sidebar*.ms` |
 | v1.7.1 | 分发包 | 修复 Max 按钮解析 `v4.14.5` 失败导致“没找到 HX_Live_Receiver_v*.ms”；按钮多目录搜索，安装器读取 `3dsMax.ini` 自定义脚本路径并补装 `userscripts`；包内新增 `HX_立即生效.ms`，覆盖安装后不用重启 Max；Unity 包版本同步 1.7.1 |
@@ -17,6 +18,7 @@
 ## 说明
 
 - 分发包版本与插件脚本版本分开记：包版本管分发，脚本版本管功能，两者可以不一致。
+- v1.9.1 只补 Max 侧栏的 `HXSidebar_SetAccel` 作用域问题，其余脚本逻辑与 1.9 相同；Max 接收器 / Unity 导出器 / SP 逻辑均未改。
 - v1.9 汇总 1.8.6.1～1.8.6.5 的侧栏 / U3D 设置 / SP 面板 / 安装器修复；Max 接收器仍为 v4.14.5，Unity 导出器仍为 v1.8，SP 为 v4.14.7，Unity 只改 `package.json` 版本号。
 - v1.8.6 只改 Max 侧栏、安装器和 Unity 包版本号；Max 接收器 / SP 插件仍为 v4.14.5，Unity 导出器仍为 v1.8，三端脚本逻辑未改。
 - v1.6.0 的 Unity 段与 v1.5 完全一致；新增的是 SP 实时段，以及 Max 端的 SP 入口。

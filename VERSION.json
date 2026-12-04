@@ -3,32 +3,31 @@
   "product": "HX Bridge",
   "productId": "com.hx.maxbridge",
   "channel": "stable",
-  "version": "1.9",
+  "version": "1.9.1",
   "minVersion": "1.7.1",
   "force": false,
-  "publishedAt": "2026-12-04T11:46:29+08:00",
+  "publishedAt": "2026-12-04T13:57:01+08:00",
   "notes": [
-    "汇总 1.8.6.1～1.8.6.5：Max 文件名称输入框可正常输入、退格和 Delete",
-    "输入框聚焦时暂停 Max 键盘加速器，按字母不会再触发 Max 工具",
-    "修复 1.8.6.5 启动报“语法错误：位于 off，需要 =”，函数参数 off 改为 accelOff",
-    "目标管线改成“内置管线 / URP 管线”双按钮，名称始终可见，选中项蓝色底",
-    "U3D / SP 二级面板默认展开，第一次打开就能看到字段",
-    "SP 面板默认收起，右侧 Docks 工具栏保留 HX 图标，点图标浮窗打开",
-    "修复点 U3D / SP 报“调用需要函数或类，得到的是 undefined”",
-    "修复勾选框白框、点不动、勾选后文字消失；面板不再先闪到屏幕中心",
-    "安装器清理旧 HX_Sidebar*.ms，支持 3dsMax.ini 自定义 Scripts 路径，附 1.8.1 回退备份",
-    "Max 接收器 v4.14.5 / Unity 导出器 v1.8 逻辑未改；SP v4.14.7；Unity 包只改 package.json 版本号"
+    "紧急修正：重启 Max 报“类型错误：调用需要函数或类，得到的是 undefined”，文件 HX_Sidebar.ms 第 182 行",
+    "根因是 HXSidebar_ClosePanel 在 HXSidebar_SetAccel 定义前调用它，且没有提前声明 global",
+    "修复：文件顶部增加 global HXSidebar_SetAccel，函数定义和所有调用统一为 HXSidebar_SetAccel",
+    "1.9.1 同时包含 1.9 全部内容：1.8.6.1～1.8.6.5 的侧栏、U3D 设置、SP 面板和安装器修复",
+    "Max 文件名称输入框可正常输入、退格和 Delete；输入框聚焦时暂停 Max 键盘加速器",
+    "目标管线改为“内置管线 / URP 管线”双按钮；U3D / SP 二级面板默认展开",
+    "SP 面板默认收起，右侧 Docks 图标 / 浮窗打开，不再挤纹理集和图层",
+    "修复点 U3D / SP 报 undefined、勾选框白框、面板先闪到屏幕中心",
+    "Max 接收器 v4.14.5 / Unity 导出器 v1.8 逻辑未改；SP v4.14.7；Unity 包版本 1.9.1"
   ],
   "package": {
-    "file": "HX_Bridge_1.9.zip",
-    "size": 78074,
-    "sha256": "FD767A590DBA269CA129801B14BCC022C08E32617C1FBE82E71E34761C9D6F86",
-    "url": "https://github.com/waynegao0911/hx-bridge/raw/main/HX_Bridge_1.9.zip"
+    "file": "HX_Bridge_1.9.1.zip",
+    "size": 78491,
+    "sha256": "138C8148DCAC77C0C37984AC0AC0876D5AEAE6AE43869EC4DD5DED1F36CC3FD6",
+    "url": "https://github.com/waynegao0911/hx-bridge/raw/main/HX_Bridge_1.9.1.zip"
   },
   "installers": {
-    "max": "①仅安装-Max端_v1.9.bat",
-    "sp": "②仅安装-SP端_v1.9.bat",
-    "unity": "③安装到指定-Unity工程_v1.9.bat"
+    "max": "①仅安装-Max端_v1.9.1.bat",
+    "sp": "②仅安装-SP端_v1.9.1.bat",
+    "unity": "③安装到指定-Unity工程_v1.9.1.bat"
   },
   "signature": "",
   "signatureAlgorithm": "RSA-SHA256"

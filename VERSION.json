@@ -6,21 +6,23 @@
   "version": "1.9.2",
   "minVersion": "1.7.1",
   "force": false,
-  "publishedAt": "2026-12-07T15:00:00+08:00",
+  "publishedAt": "2026-12-07T15:40:00+08:00",
   "notes": [
     "Max 侧栏新增 MAX 入口，位置在 U3D 上面；窄轨变成 HX / MAX / U3D / SP / 1.9.2",
-    "MAX 面板①：一键给所选模型材质，可挂 PBR 材质（PhysicalMaterial）或标准材质，每个模型一个独立材质球",
-    "材质命名 物体名_PBR / 物体名_STD；已有贴图、多重材质的自动跳过；支持 Ctrl+Z 整批撤销",
+    "MAX 面板①：一键给所选模型材质，两个按钮 PBR 材质 / 标准材质；有材质也覆盖，多维材质保留槽位与顺序",
+    "PBR 材质使用 Max 的「PBR 材质（金属/粗糙）」PBRMetalRough，老版本 Max 没有这个类时退回物理材质",
     "MAX 面板②：轴心变换，底心（包围盒底面中心）/ 中心（包围盒几何中心），只挪轴心不改世界位置",
-    "MAX 面板③：敬请期待占位，后续功能热更新进侧栏，不用重装",
+    "MAX 面板③：批量重命名，一个输入框加一个【全部重命名】按钮，模型 / 材质 / 贴图一起改",
+    "命名规则：模型 xx_1、材质 xx_mat_1、贴图 xx_tex_1，三者序号对应；多维材质父 xx_mat_1、子 xx_mat_1_2；多张贴图 xx_tex_1_2；序号从 1 开始不补零，不会出现 01、001",
+    "选中的模型没有材质时弹窗询问：给 PBR 材质 / 给标准材质 / 跳过只改名；没有贴图的自动跳过贴图，只改模型和材质",
     "修 MAXScript 行向量问题：pivot 赋值改为直接用包围盒世界坐标，底心 / 中心双向可切",
     "1.9.1 的启动报错修正继续有效（HXSidebar_SetAccel 未声明 undefined / 第 182 行）",
     "Max 接收器 v4.14.5 / Unity 导出器 v1.8 / SP v4.14.7 逻辑未改；Unity 包版本 1.9.2"
   ],
   "package": {
     "file": "HX_Bridge_1.9.2.zip",
-    "size": 92504,
-    "sha256": "D1549436289393CC85F34118EFBED3E9D2842817302710BBDED5749850D2F500",
+    "size": 98138,
+    "sha256": "BD38F346EF01915AB972E158EF68BD4EFCEAFC1151AAEC8C8FFB829374578FDC",
     "url": "https://github.com/waynegao0911/hx-bridge/raw/main/HX_Bridge_1.9.2.zip"
   },
   "installers": {

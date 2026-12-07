@@ -1,6 +1,6 @@
 # HX Bridge
 
-当前发布：**v1.9.1**（Max 接收器 v4.14.5 / SP v4.14.7 / Max Unity 导出器 v1.8 / Unity 包 1.9.1）
+当前发布：**v1.9.2**（Max 接收器 v4.14.5 / SP v4.14.7 / Max Unity 导出器 v1.8 / Unity 包 1.9.2）
 
 把 3ds Max 里调好的 PBR 材质，一键搬到 Unity，模型拖进场景就是对的颜色、金属度、粗糙度、法线和自发光。
 
@@ -10,7 +10,7 @@
 
 三个互相独立的模块，共用一个安装包：
 
-- **Max 端**：左侧常驻一条 HX 窄轨，点 U3D 展开导出面板，点 SP 展开 SP 实时接收面板；
+- **Max 端**：左侧常驻一条 HX 窄轨，点 U3D 展开导出面板，点 SP 展开 SP 实时接收面板，点 MAX 展开材质 / 轴心工具面板；
 - **Unity 端**：读取 `hx_manifest.json`，自动建材质并绑进 FBX 材质槽；
 - **SP 实时端**：Substance 3D Painter 里画一笔，3ds Max 里近实时更新 BaseColor；全通道导出时再补齐粗糙度、金属度、法线、AO、不透明和发射；
 - **安装包**：一个一键安装 bat 加分端 bat，双击即装，旧版直接覆盖。
@@ -28,20 +28,20 @@
 
 ## 下载与安装
 
-下载 `HX_Bridge_1.9.1.zip`（Releases 附件或仓库根目录同名文件），完整解压，别在压缩包里直接双击。
+下载 `HX_Bridge_1.9.2.zip`（Releases 附件或仓库根目录同名文件），完整解压，别在压缩包里直接双击。
 
 ### 安装步骤
 
 1. **先关掉 3ds Max 和 Substance 3D Painter**。安装要覆盖 startup 脚本和 SP 插件，关掉再装最稳。
-2. 双击 `⓪一键安装_v1.9.1.bat`。它会：
+2. 双击 `⓪一键安装_v1.9.2.bat`。它会：
    - 自动找到本机 3ds Max 的 `scripts` 目录，清掉旧的 `HX_Sidebar*.ms`、旧接收器、旧导出器；
-   - 写入 `HX_Sidebar.ms`（1.9.1 窄轨）、`HX_UnityExporter_v1.8.ms`、`HX_Live_Receiver_v4.14.5.ms` 和两个 startup 工具栏按钮；
+   - 写入 `HX_Sidebar.ms`（1.9.2 窄轨，含 MAX 面板）、`HX_UnityExporter_v1.8.ms`、`HX_Live_Receiver_v4.14.5.ms` 和两个 startup 工具栏按钮；
    - 自动找到 Substance 3D Painter 用户目录，覆盖 `hx_live` 插件和两个 HX 导出预设；
    - 在 D 盘准备 Unity 本地包：
      `D:\HXBridge\UnityPackage\com.hx.maxbridge`
      没有 D 盘时放到 `%LOCALAPPDATA%\HXBridge\UnityPackage\com.hx.maxbridge`。
    - 一键安装**不会改任何 Unity 工程**，也不会弹 Unity 工程路径。
-3. **重新打开 3ds Max**。左侧会出现窄轨，显示 `HX / U3D / SP / 1.9.1`。
+3. **重新打开 3ds Max**。左侧会出现窄轨，显示 `HX / MAX / U3D / SP / 1.9.2`。
 4. **重新打开 Substance 3D Painter**，SP 插件才会加载。
 5. Unity 新工程首次使用：
    1. 打开 Unity，菜单 `Window` → `Package Manager`
@@ -52,9 +52,9 @@
 
 ### 只装某一端
 
-- `①仅安装-Max端_v1.9.1.bat`
-- `②仅安装-SP端_v1.9.1.bat`
-- `③安装到指定-Unity工程_v1.9.1.bat`
+- `①仅安装-Max端_v1.9.2.bat`
+- `②仅安装-SP端_v1.9.2.bat`
+- `③安装到指定-Unity工程_v1.9.2.bat`
 
 `③` 会改指定工程的 `Packages\manifest.json`，把 `com.hx.maxbridge` 指向 D 盘本地包。也可以直接把 Unity 工程文件夹拖到 `⓪` 上，效果一样。
 
@@ -128,7 +128,7 @@ SP 实时端：
 
 **点 U3D 或 SP 报“调用需要函数或类，得到的是 undefined”**
 
-1.8.6 已修掉。原因见 `RELEASE_v1.8.6.md`：侧栏启动时后端符号还没加载，被编译成隐式局部变量。若仍出现，说明 `scripts` 目录里还混着旧版导出器/接收器，重新跑一次 `①仅安装-Max端_v1.9.1.bat`。
+1.8.6 已修掉。原因见 `RELEASE_v1.8.6.md`：侧栏启动时后端符号还没加载，被编译成隐式局部变量。若仍出现，说明 `scripts` 目录里还混着旧版导出器/接收器，重新跑一次 `①仅安装-Max端_v1.9.2.bat`。
 
 **勾选框看不到勾、点不动**
 
@@ -140,7 +140,7 @@ SP 实时端：
 
 **重启 Max 报“HX_Sidebar.ms 第 182 行 undefined”**
 
-1.9.1 已修。根因是 `HXSidebar_ClosePanel` 在 `HXSidebar_SetAccel` 定义之前调用它，且没有提前声明 global。1.9.1 在文件顶部加了 `global HXSidebar_SetAccel`，并把函数名和所有调用统一。若还报错，说明加载的是旧 `HX_Sidebar.ms`，重新跑 `①仅安装-Max端_v1.9.1.bat`，完全关闭 Max 再打开。
+1.9.1 已修。根因是 `HXSidebar_ClosePanel` 在 `HXSidebar_SetAccel` 定义之前调用它，且没有提前声明 global。1.9.1 在文件顶部加了 `global HXSidebar_SetAccel`，并把函数名和所有调用统一。若还报错，说明加载的是旧 `HX_Sidebar.ms`，重新跑 `①仅安装-Max端_v1.9.2.bat`，完全关闭 Max 再打开。
 
 **模型发白、材质像没挂上**
 

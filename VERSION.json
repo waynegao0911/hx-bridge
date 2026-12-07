@@ -3,31 +3,30 @@
   "product": "HX Bridge",
   "productId": "com.hx.maxbridge",
   "channel": "stable",
-  "version": "1.9.1",
+  "version": "1.9.2",
   "minVersion": "1.7.1",
   "force": false,
-  "publishedAt": "2026-12-04T13:57:01+08:00",
+  "publishedAt": "2026-12-07T15:00:00+08:00",
   "notes": [
-    "紧急修正：重启 Max 报“类型错误：调用需要函数或类，得到的是 undefined”，文件 HX_Sidebar.ms 第 182 行",
-    "根因是 HXSidebar_ClosePanel 在 HXSidebar_SetAccel 定义前调用它，且没有提前声明 global",
-    "修复：文件顶部增加 global HXSidebar_SetAccel，函数定义和所有调用统一为 HXSidebar_SetAccel",
-    "1.9.1 同时包含 1.9 全部内容：1.8.6.1～1.8.6.5 的侧栏、U3D 设置、SP 面板和安装器修复",
-    "Max 文件名称输入框可正常输入、退格和 Delete；输入框聚焦时暂停 Max 键盘加速器",
-    "目标管线改为“内置管线 / URP 管线”双按钮；U3D / SP 二级面板默认展开",
-    "SP 面板默认收起，右侧 Docks 图标 / 浮窗打开，不再挤纹理集和图层",
-    "修复点 U3D / SP 报 undefined、勾选框白框、面板先闪到屏幕中心",
-    "Max 接收器 v4.14.5 / Unity 导出器 v1.8 逻辑未改；SP v4.14.7；Unity 包版本 1.9.1"
+    "Max 侧栏新增 MAX 入口，位置在 U3D 上面；窄轨变成 HX / MAX / U3D / SP / 1.9.2",
+    "MAX 面板①：一键给所选模型材质，可挂 PBR 材质（PhysicalMaterial）或标准材质，每个模型一个独立材质球",
+    "材质命名 物体名_PBR / 物体名_STD；已有贴图、多重材质的自动跳过；支持 Ctrl+Z 整批撤销",
+    "MAX 面板②：轴心变换，底心（包围盒底面中心）/ 中心（包围盒几何中心），只挪轴心不改世界位置",
+    "MAX 面板③：敬请期待占位，后续功能热更新进侧栏，不用重装",
+    "修 MAXScript 行向量问题：pivot 赋值改为直接用包围盒世界坐标，底心 / 中心双向可切",
+    "1.9.1 的启动报错修正继续有效（HXSidebar_SetAccel 未声明 undefined / 第 182 行）",
+    "Max 接收器 v4.14.5 / Unity 导出器 v1.8 / SP v4.14.7 逻辑未改；Unity 包版本 1.9.2"
   ],
   "package": {
-    "file": "HX_Bridge_1.9.1.zip",
-    "size": 78491,
-    "sha256": "138C8148DCAC77C0C37984AC0AC0876D5AEAE6AE43869EC4DD5DED1F36CC3FD6",
-    "url": "https://github.com/waynegao0911/hx-bridge/raw/main/HX_Bridge_1.9.1.zip"
+    "file": "HX_Bridge_1.9.2.zip",
+    "size": 92504,
+    "sha256": "D1549436289393CC85F34118EFBED3E9D2842817302710BBDED5749850D2F500",
+    "url": "https://github.com/waynegao0911/hx-bridge/raw/main/HX_Bridge_1.9.2.zip"
   },
   "installers": {
-    "max": "①仅安装-Max端_v1.9.1.bat",
-    "sp": "②仅安装-SP端_v1.9.1.bat",
-    "unity": "③安装到指定-Unity工程_v1.9.1.bat"
+    "max": "①仅安装-Max端_v1.9.2.bat",
+    "sp": "②仅安装-SP端_v1.9.2.bat",
+    "unity": "③安装到指定-Unity工程_v1.9.2.bat"
   },
   "signature": "",
   "signatureAlgorithm": "RSA-SHA256"

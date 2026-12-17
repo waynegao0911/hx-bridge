@@ -1,6 +1,6 @@
 # HX Bridge
 
-当前发布：**v1.9.2**（Max 接收器 v4.14.5 / SP v4.14.7 / Max Unity 导出器 v1.8 / Unity 包 1.9.2）
+当前发布：**v6.14**（Max 侧栏 6.14 / 接收器 v4.15 / SP 4.14.7 / Unity 导出器 v1.8.1 / Unity 包 1.8）
 
 把 3ds Max 里调好的 PBR 材质，一键搬到 Unity，模型拖进场景就是对的颜色、金属度、粗糙度、法线和自发光。
 
@@ -26,22 +26,30 @@
 
 未验证的版本不是不能用，是没有跑过完整回归。用之前建议先拿一个小工程试一遍。
 
+## 包装了什么（v6.14）
+
+- 主包 `HX_Bridge_6.14_一键安装包.zip`：Max / SP / Unity 三端一次装完；
+- 分端小包（在主包的 `分端小包\` 里，也单独挂在 Releases 附件上）：
+  - `HX_Bridge_6.14_SP端.zip` —— 只装 Substance Painter，附 `安装说明_SP端.txt`
+  - `HX_Bridge_6.14_Unity端.zip` —— 只接 Unity 工程，附 `安装说明_Unity端.txt`
+
+窄轨只保留 `MAX / U3D / SP` 三段；AI 建模段（`HX_AI_Build.ms` / `HX_Model.ms`）不在本包里。
 ## 下载与安装
 
-下载 `HX_Bridge_1.9.2.zip`（Releases 附件或仓库根目录同名文件），完整解压，别在压缩包里直接双击。
+下载 `HX_Bridge_6.14_一键安装包.zip`（Releases 附件或仓库根目录同名文件），完整解压，别在压缩包里直接双击。
 
 ### 安装步骤
 
 1. **先关掉 3ds Max 和 Substance 3D Painter**。安装要覆盖 startup 脚本和 SP 插件，关掉再装最稳。
-2. 双击 `⓪一键安装_v1.9.2.bat`。它会：
+2. 双击 `⓪一键安装_v6.14.bat`。它会：
    - 自动找到本机 3ds Max 的 `scripts` 目录，清掉旧的 `HX_Sidebar*.ms`、旧接收器、旧导出器；
-   - 写入 `HX_Sidebar.ms`（1.9.2 窄轨，含 MAX 面板）、`HX_UnityExporter_v1.8.ms`、`HX_Live_Receiver_v4.14.5.ms` 和两个 startup 工具栏按钮；
+   - 写入 `HX_Sidebar.ms`（6.14 窄轨，含 MAX 面板）、`HX_UnityExporter_v1.8.ms`、`HX_Live_Receiver_v4.15.ms` 和两个 startup 工具栏按钮；
    - 自动找到 Substance 3D Painter 用户目录，覆盖 `hx_live` 插件和两个 HX 导出预设；
    - 在 D 盘准备 Unity 本地包：
      `D:\HXBridge\UnityPackage\com.hx.maxbridge`
      没有 D 盘时放到 `%LOCALAPPDATA%\HXBridge\UnityPackage\com.hx.maxbridge`。
    - 一键安装**不会改任何 Unity 工程**，也不会弹 Unity 工程路径。
-3. **重新打开 3ds Max**。左侧会出现窄轨，显示 `HX / MAX / U3D / SP / 1.9.2`。
+3. **重新打开 3ds Max**。左侧会出现窄轨，显示 `HX / MAX / U3D / SP / 6.14`。
 4. **重新打开 Substance 3D Painter**，SP 插件才会加载。
 5. Unity 新工程首次使用：
    1. 打开 Unity，菜单 `Window` → `Package Manager`
@@ -52,9 +60,9 @@
 
 ### 只装某一端
 
-- `①仅安装-Max端_v1.9.2.bat`
-- `②仅安装-SP端_v1.9.2.bat`
-- `③安装到指定-Unity工程_v1.9.2.bat`
+- `①仅安装-Max端_v6.14.bat`
+- `②仅安装-SP端_v6.14.bat`
+- `③安装到指定-Unity工程_v6.14.bat`
 
 `③` 会改指定工程的 `Packages\manifest.json`，把 `com.hx.maxbridge` 指向 D 盘本地包。也可以直接把 Unity 工程文件夹拖到 `⓪` 上，效果一样。
 
@@ -154,11 +162,11 @@ SP 实时端：
 
 **点 U3D 或 SP 报“调用需要函数或类，得到的是 undefined”**
 
-1.8.6 已修掉。原因见 `RELEASE_v1.8.6.md`：侧栏启动时后端符号还没加载，被编译成隐式局部变量。若仍出现，说明 `scripts` 目录里还混着旧版导出器/接收器，重新跑一次 `①仅安装-Max端_v1.9.2.bat`。
+1.8.6 已修掉。原因见 `RELEASE_v1.8.6.md`：侧栏启动时后端符号还没加载，被编译成隐式局部变量。若仍出现，说明 `scripts` 目录里还混着旧版导出器/接收器，重新跑一次 `①仅安装-Max端_v6.14.bat`。
 
 **点「全部重命名」没反应，或只有模型改了、材质贴图没变**
 
-三种可能：输入框是空的（至少要有一个名字）；选中的模型确实没材质且弹窗里点了「跳过」；加载的是旧版侧栏。先确认 Max 里 `MAX` 面板 ③ 有输入框和 `全部重命名` 按钮，没有就是旧版，重跑 `①仅安装-Max端_v1.9.2.bat` 并完全关闭 Max 再开。
+三种可能：输入框是空的（至少要有一个名字）；选中的模型确实没材质且弹窗里点了「跳过」；加载的是旧版侧栏。先确认 Max 里 `MAX` 面板 ③ 有输入框和 `全部重命名` 按钮，没有就是旧版，重跑 `①仅安装-Max端_v6.14.bat` 并完全关闭 Max 再开。
 
 **重命名把名字改乱了想恢复**
 
@@ -174,7 +182,7 @@ SP 实时端：
 
 **重启 Max 报“HX_Sidebar.ms 第 182 行 undefined”**
 
-1.9.1 已修。根因是 `HXSidebar_ClosePanel` 在 `HXSidebar_SetAccel` 定义之前调用它，且没有提前声明 global。1.9.1 在文件顶部加了 `global HXSidebar_SetAccel`，并把函数名和所有调用统一。若还报错，说明加载的是旧 `HX_Sidebar.ms`，重新跑 `①仅安装-Max端_v1.9.2.bat`，完全关闭 Max 再打开。
+1.9.1 已修。根因是 `HXSidebar_ClosePanel` 在 `HXSidebar_SetAccel` 定义之前调用它，且没有提前声明 global。1.9.1 在文件顶部加了 `global HXSidebar_SetAccel`，并把函数名和所有调用统一。若还报错，说明加载的是旧 `HX_Sidebar.ms`，重新跑 `①仅安装-Max端_v6.14.bat`，完全关闭 Max 再打开。
 
 **模型发白、材质像没挂上**
 
@@ -202,10 +210,10 @@ SP 实时端：
 
 ## 卸载与回退
 
-v1.9.2 安装器是“新版直接覆盖、旧版直接删除”，不保留 `_HX_Backup`。
+v6.14 安装器覆盖前会留备份：Max 侧栏存成 `HX_Sidebar.ms.bakprev<时间>`，SP 插件目录改名成 `hx_live.bak<时间>`，都不删。
 
 - Max / SP：重新运行旧版安装包覆盖即可。
-- Max 回退到 1.8.1：把包内 `Max\回退备份\HX_Sidebar_v1.8.1.ms` 复制到 Max 的 `scripts\startup`，改名 `HX_Sidebar.ms`，完全关闭再重开 Max。
+- Max 回退上一版：把 `scripts\startup` 里的 `HX_Sidebar.ms.bakprev<时间>` 改名回 `HX_Sidebar.ms`，完全关闭再重开 Max。
 - Unity：在 Package Manager 里选中 `HX Max Bridge` → `Remove`，再 `Add package from disk` 选旧版 `package.json`；工程里不要留 `Assets\Editor\HXMaxBridge.cs` 副本。
 
 ## 已知限制

@@ -3,32 +3,43 @@
   "product": "HX Bridge",
   "productId": "com.hx.maxbridge",
   "channel": "stable",
-  "version": "1.9.2",
+  "version": "6.14",
   "minVersion": "1.7.1",
   "force": false,
-  "publishedAt": "2026-12-07T15:40:00+08:00",
+  "publishedAt": "2026-12-17T15:30:00+08:00",
   "notes": [
-    "Max 侧栏新增 MAX 入口，位置在 U3D 上面；窄轨变成 HX / MAX / U3D / SP / 1.9.2",
-    "MAX 面板①：一键给所选模型材质，两个按钮 PBR 材质 / 标准材质；有材质也覆盖，多维材质保留槽位与顺序",
-    "PBR 材质使用 Max 的「PBR 材质（金属/粗糙）」PBRMetalRough，老版本 Max 没有这个类时退回物理材质",
-    "MAX 面板②：轴心变换，底心（包围盒底面中心）/ 中心（包围盒几何中心），只挪轴心不改世界位置",
-    "MAX 面板③：批量重命名，一个输入框加一个【全部重命名】按钮，模型 / 材质 / 贴图一起改",
-    "命名规则：模型 xx_1、材质 xx_mat_1、贴图 xx_tex_1，三者序号对应；多维材质父 xx_mat_1、子 xx_mat_1_2；多张贴图 xx_tex_1_2；序号从 1 开始不补零，不会出现 01、001",
-    "选中的模型没有材质时弹窗询问：给 PBR 材质 / 给标准材质 / 跳过只改名；没有贴图的自动跳过贴图，只改模型和材质",
-    "修 MAXScript 行向量问题：pivot 赋值改为直接用包围盒世界坐标，底心 / 中心双向可切",
-    "1.9.1 的启动报错修正继续有效（HXSidebar_SetAccel 未声明 undefined / 第 182 行）",
-    "Max 接收器 v4.14.5 / Unity 导出器 v1.8 / SP v4.14.7 逻辑未改；Unity 包版本 1.9.2"
+    "窄轨只保留 MAX / U3D / SP 三段，AI 建模段不在本包内",
+    "修 U3D 页开着时点 MAX 切不过去、必须先关掉 U3D 面板的问题：宿主句柄为 0 时不再误判窗口已换，新建容器前清理残留，新页 BringToFront",
+    "修 ⓪ 塌陷/分离 里「分离·按材质」点了没反应：不在按钮自己的 Click 派发里重挂控件事件，改为心跳补挂",
+    "「分离·按材质」遇到多维材质但所有面都是材质 ID 1 时，直接说明拆不开的原因并建议改用「按元素」",
+    "⓪ 区每次点击写一条 trace 到 D:\\HXLive\\ai3d\\sidebar_trace.txt（⓪ 点击 / ⓪ 结果），便于定位点不动",
+    "按组塌陷自动摊平组内模型（组套组也能拆）；烘焙背景色改纯黑，避免 UV 空白区渗灰发雾",
+    "Max 接收器升到 v4.15，Unity 导出器 v1.8.1，SP 插件 4.14.7，Unity 本地包 1.8 逻辑未改",
+    "安装包新增两个分端小包：SP 端、Unity 端，各自独立可装，并附安装说明"
   ],
   "package": {
-    "file": "HX_Bridge_1.9.2.zip",
-    "size": 98138,
-    "sha256": "BD38F346EF01915AB972E158EF68BD4EFCEAFC1151AAEC8C8FFB829374578FDC",
-    "url": "https://github.com/waynegao0911/hx-bridge/raw/main/HX_Bridge_1.9.2.zip"
+    "file": "HX_Bridge_6.14_一键安装包.zip",
+    "size": 205070,
+    "sha256": "5E2BFB6B74EB12086A9D42019AA2D520C49AED7C06E3EECD1DC639D2AA6118F7",
+    "url": "https://github.com/waynegao0911/hx-bridge/raw/main/HX_Bridge_6.14_一键安装包.zip"
+  },
+  "subPackages": {
+    "sp": {
+      "file": "分端小包/HX_Bridge_6.14_SP端.zip",
+      "size": 22141,
+      "sha256": "E5A212E09C3CC21E5C2247796FEBA6146552417673EFFD3679683171A2A8EC8C"
+    },
+    "unity": {
+      "file": "分端小包/HX_Bridge_6.14_Unity端.zip",
+      "size": 17686,
+      "sha256": "38B0B7CEC3FB3F87F354CB664019D23499BD82B8C38F709F421FDD40F9049772"
+    }
   },
   "installers": {
-    "max": "①仅安装-Max端_v1.9.2.bat",
-    "sp": "②仅安装-SP端_v1.9.2.bat",
-    "unity": "③安装到指定-Unity工程_v1.9.2.bat"
+    "max": "①仅安装-Max端_v6.14.bat",
+    "sp": "②仅安装-SP端_v6.14.bat",
+    "unity": "③安装到指定-Unity工程_v6.14.bat",
+    "all": "⓪一键安装_v6.14.bat"
   },
   "signature": "",
   "signatureAlgorithm": "RSA-SHA256"
